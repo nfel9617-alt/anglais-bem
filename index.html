@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية نوفل الذكية - لغة إنجليزية BEM</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #f0f4f8;
+            --main-dark: #0f172a;
+            --primary-blue: #2563eb;
+            --accent-orange: #f59e0b;
+            --success-green: #10b981;
+            --danger-red: #ef4444;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--main-dark);
+            line-height: 1.8;
+        }
+
+        /* حاوية التطبيق */
+        .app-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 4px solid #e2e8f0;
+        }
+
+        /* الهيدر الإبداعي */
+        header {
+            background: linear-gradient(135deg, var(--main-dark), var(--primary-blue));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 3rem;
+            margin: 0 0 10px 0;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .countdown {
+            margin-top: 20px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* لوحة التحكم (الأزرار) */
+        .dashboard-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .nav-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--main-dark);
+        }
+
+        .nav-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-color: var(--primary-blue);
+        }
+
+        .nav-card.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        /* المحتوى */
+        .content-area {
+            padding: 30px;
+            min-height: 500px;
+        }
+
+        .tab-section {
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تصميم الكروت التعليمية (البطاقات) */
+        .lesson-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--primary-blue);
+        }
+
+        .lesson-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.6rem;
+            color: var(--primary-blue);
+            margin-top: 0;
+            border-bottom: 2px dashed #e2e8f0;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* النصوص الإنجليزية */
+        .en-text {
+            direction: ltr;
+            text-align: left;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 1.25rem;
+            color: #1e293b;
+            margin: 15px 0;
+            line-height: 1.7;
+        }
+
+        .highlight { color: var(--danger-red); font-weight: bold; }
+        .success { color: var(--success-green); font-weight: bold; }
+        .rule { background: #fffbeb; color: #b45309; padding: 10px; border-radius: 8px; font-weight: bold; border: 1px dashed #f59e0b; display: inline-block; }
+
+        /* الجداول التفاعلية */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            direction: rtl;
+            text-align: center;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        th { background: var(--main-dark); color: white; padding: 15px; font-size: 1.2rem; }
+        td { padding: 15px; border-bottom: 1px solid #e2e8f0; font-size: 1.1rem; background: white;}
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f1f5f9; }
+
+        /* شبكة المصطلحات */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            direction: ltr;
+        }
+
+        .vocab-item {
+            background: white;
+            border: 2px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .vocab-item:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-orange);
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.2);
+        }
+
+        .v-en { display: block; font-weight: 900; font-size: 1.3rem; color: var(--main-dark); }
+        .v-ar { display: block; color: var(--danger-red); font-family: 'Tajawal', sans-serif; font-weight: bold; font-size: 1.1rem; margin-top: 5px;}
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>🚀 أكاديمية نوفل الذكية</h1>
+        <p>المنهج الكامل للغة الإنجليزية (BEM 2024) - من الصفر حتى 20/20</p>
+        <div class="countdown" id="timer">يتم حساب الوقت المتبقي لشهادة التعليم المتوسط...</div>
+    </header>
+
+    <div class="dashboard-nav">
+        <div class="nav-card active" onclick="switchTab('strategy')">🎯 1. شفرة أسئلة النص</div>
+        <div class="nav-card" onclick="switchTab('grammar')">⚙️ 2. القواعد السحرية</div>
+        <div class="nav-card" onclick="switchTab('vocab')">🧠 3. بنك المصطلحات</div>
+        <div class="nav-card" onclick="switchTab('pronunciation')">🗣️ 4. أسرار النطق</div>
+        <div class="nav-card" onclick="switchTab('writing')">✍️ 5. الوضعيات الجاهزة</div>
+    </div>
+
+    <div class="content-area">
+        
+        <div id="strategy" class="tab-section active">
+            <div class="lesson-card">
+                <h2 class="lesson-title">🕵️‍♂️ كيف تجيب على أسئلة النص وأنت لا تفهم الإنجليزية؟</h2>
+                <p>أسئلة النص (Reading Comprehension) هدية مجانية. يكفي أن تعرف <strong>"مفتاح السؤال"</strong> لتجد الإجابة.</p>
+                
+                <h3 style="color: var(--danger-red);">النوع الأول: أسئلة (WH) - استخراج المعلومة</h3>
+                <div class="rule">السر: ابحث عن الكلمة أو الفعل الموجود في السؤال داخل النص، ثم اكتب الجملة من النقطة إلى النقطة.</div>
+                <table>
+                    <tr>
+                        <th>الكلمة المفتاحية</th>
+                        <th>المعنى بالعربية</th>
+                        <th>عن ماذا أبحث في النص؟</th>
+                    </tr>
+                    <tr><td><span class="en-text highlight" style="padding: 5px;">What</span></td><td>ماذا / ما هو</td><td>نبحث عن شيء أو فكرة.</td></tr>
+                    <tr><td><span class="en-text highlight" style="padding: 5px;">Who</span></td><td>مَن</td><td>نبحث عن <strong>اسم إنسان</strong> (مثال: Who designed it?)</td></tr>
+                    <tr><td><span class="en-text highlight" style="padding: 5px;">When</span></td><td>متى</td><td>نبحث عن <strong>تاريخ أو سنة</strong> (1954, July).</td></tr>
+                    <tr><td><span class="en-text highlight" style="padding: 5px;">Where</span></td><td>أين</td><td>نبحث عن <strong>مكان أو دولة</strong> (Algeria, London).</td></tr>
+                    <tr><td><span class="en-text highlight" style="padding: 5px;">Why</span></td><td>لماذا</td><td>ابحث عن كلمة <span class="en-text success" style="padding: 2px;">Because</span> أو <span class="en-text success" style="padding: 2px;">To</span> واكتب ما بعدها.</td></tr>
+                </table>
+
+                <h3 style="color: var(--danger-red); margin-top: 30px;">النوع الثاني: أسئلة (نعم / لا) - المقلب!</h3>
+                <div class="rule">تحذير: لا تستخرج جملة من النص أبداً في هذا النوع! الإجابة تكون بكلمتين فقط.</div>
+                <p>إذا بدأ السؤال بـ (Is, Are, Do, Does, Did, Was, Were, Have, Can) فمعناه <strong>"هل..؟"</strong>.</p>
+                <div class="en-text">
+                    <strong>Question:</strong> <span class="highlight">Did</span> the Emir die in Algeria?<br><br>
+                    ✅ <strong>الجواب الصحيح:</strong> <br>
+                    - إذا صحيحة: <strong>Yes, he <span class="success">did</span>.</strong><br>
+                    - إذا خاطئة: <strong>No, he <span class="highlight">didn't</span>.</strong><br>
+                    <em>نكتب Yes/No + الفاعل + الفعل المساعد الموجود في أول السؤال.</em>
+                </div>
+            </div>
+        </div>
+
+        <div id="grammar" class="tab-section">
+            <div class="lesson-card">
+                <h2 class="lesson-title">⚙️ قواعد اللغة (مبسطة بطريقة رياضية)</h2>
+                
+                <h4>1. المبني للمعلوم والمجهول (Active & Passive Voice)</h4>
+                <p><strong>قاعدة (X):</strong> الفاعل يصبح في الأخير مسبوقاً بـ (by). والمفعول به يصبح في الأول. ونضيف الفعل (to be) في زمن الجملة.</p>
+                <div class="en-text">
+                    <span style="color: #64748b; font-size: 1rem;">(Past Simple)</span><br>
+                    <strong>Active:</strong> Shakespeare <span class="highlight">wrote</span> Romeo and Juliet.<br>
+                    <strong>Passive:</strong> Romeo and Juliet <span class="success">were written by</span> Shakespeare.
+                </div>
+
+                <h4>2. الأسئلة التأكيدية (Tag Questions)</h4>
+                <p>بمعنى "أليس كذلك؟". <strong>القاعدة: عكس الإشارة!</strong> (موجب ← منفي) / (منفي ← موجب).</p>
+                <div class="en-text">
+                    - The weather <span class="success">is</span> fine, <strong><span class="highlight">isn't it?</span></strong><br>
+                    - You <span class="highlight">haven't</span> got a car, <strong><span class="success">have you?</span></strong><br>
+                    - They <span class="highlight">didn't</span> come, <strong><span class="success">did they?</span></strong>
+                </div>
+
+                <h4>3. المقارنة (Comparatives)</h4>
+                <div class="en-text">
+                    - <strong>المساواة (Equality):</strong> <span class="success">As + Adjective + As</span><br>
+                    <em>(Ali is as tall as Omar)</em><br><br>
+                    - <strong>عدم المساواة (Inferiority):</strong> <span class="highlight">Not as + Adjective + As</span><br>
+                    <em>(The car is not as fast as the plane)</em>
+                </div>
+
+                <h4>4. التضاد باستخدام البوادئ (Prefixes)</h4>
+                <div class="en-text">
+                    - نضيف <strong>il</strong> قبل (L): legal ➔ <span class="highlight">il</span>legal<br>
+                    - نضيف <strong>ir</strong> قبل (R): regular ➔ <span class="highlight">ir</span>regular<br>
+                    - نضيف <strong>im</strong> قبل (M, P): polite ➔ <span class="highlight">im</span>polite<br>
+                    - للكلمات الأخرى: happy ➔ <span class="highlight">un</span>happy / agree ➔ <span class="highlight">dis</span>agree
+                </div>
+            </div>
+        </div>
+
+        <div id="vocab" class="tab-section">
+            <div class="lesson-card">
+                <h2 class="lesson-title">🧠 بنك المصطلحات (حجر الأساس للوضعيات)</h2>
+                
+                <h4 style="color: var(--primary-blue);">الفصل الأول: المعالم والشخصيات</h4>
+                <div class="vocab-grid">
+                    <div class="vocab-item"><span class="v-en">Landmark</span><span class="v-ar">معلم أثري</span></div>
+                    <div class="vocab-item"><span class="v-en">Outstanding Figure</span><span class="v-ar">شخصية بارزة</span></div>
+                    <div class="vocab-item"><span class="v-en">Located in</span><span class="v-ar">يقع في</span></div>
+                    <div class="vocab-item"><span class="v-en">Built / Designed by</span><span class="v-ar">بُني / صُمّم من طرف</span></div>
+                    <div class="vocab-item"><span class="v-en">Weighs / Tall</span><span class="v-ar">يزن / يرتفع</span></div>
+                    <div class="vocab-item"><span class="v-en">Writer / Scientist</span><span class="v-ar">كاتب / عالم</span></div>
+                </div>
+
+                <h4 style="color: var(--primary-blue); margin-top: 30px;">الفصل الثاني والثالث: الطفولة، المواطنة والتضامن</h4>
+                <div class="vocab-grid">
+                    <div class="vocab-item"><span class="v-en">Memories</span><span class="v-ar">ذكريات</span></div>
+                    <div class="vocab-item"><span class="v-en">Strict / Friendly</span><span class="v-ar">صارم / ودود</span></div>
+                    <div class="vocab-item"><span class="v-en">Good Citizen</span><span class="v-ar">المواطن الصالح</span></div>
+                    <div class="vocab-item"><span class="v-en">Solidarity</span><span class="v-ar">التضامن</span></div>
+                    <div class="vocab-item"><span class="v-en">To help the poor</span><span class="v-ar">يساعد الفقراء</span></div>
+                    <div class="vocab-item"><span class="v-en">Protect Environment</span><span class="v-ar">حماية البيئة</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pronunciation" class="tab-section">
+            <div class="lesson-card">
+                <h2 class="lesson-title">🗣️ كيف تضمن نقاط النطق؟ (Pronunciation)</h2>
+                
+                <h4>1. نطق حرف (ed) في آخر الفعل الماضي</h4>
+                <p>انظر للحرف الذي <strong>يسبق</strong> (ed) مباشرة لتحديد النطق:</p>
+                <table style="direction: ltr;">
+                    <tr>
+                        <th style="background: var(--accent-orange);">/ id /</th>
+                        <th style="background: var(--danger-red);">/ t /</th>
+                        <th style="background: var(--success-green);">/ d /</th>
+                    </tr>
+                    <tr>
+                        <td>Ends in: <strong>t , d</strong></td>
+                        <td>Ends in: <strong>p, k, f, s, sh, ch</strong></td>
+                        <td>All other sounds</td>
+                    </tr>
+                    <tr>
+                        <td>visit<strong>ed</strong>, add<strong>ed</strong></td>
+                        <td>watch<strong>ed</strong>, help<strong>ed</strong></td>
+                        <td>liv<strong>ed</strong>, play<strong>ed</strong></td>
+                    </tr>
+                </table>
+
+                <h4 style="margin-top: 30px;">2. نطق حرف (s) في الجمع أو مع (he, she, it)</h4>
+                <table style="direction: ltr;">
+                    <tr>
+                        <th style="background: var(--accent-orange);">/ iz /</th>
+                        <th style="background: var(--danger-red);">/ s /</th>
+                        <th style="background: var(--success-green);">/ z /</th>
+                    </tr>
+                    <tr>
+                        <td>After: <strong>s, z, sh, ch, x, ge, ce</strong></td>
+                        <td>After: <strong>p, t, k, f, th</strong></td>
+                        <td>After all other sounds</td>
+                    </tr>
+                    <tr>
+                        <td>watch<strong>es</strong>, face<strong>s</strong></td>
+                        <td>book<strong>s</strong>, cat<strong>s</strong></td>
+                        <td>boy<strong>s</strong>, pen<strong>s</strong></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div id="writing" class="tab-section">
+            <div class="lesson-card">
+                <h2 class="lesson-title">✍️ 7 وضعيات إدماجية شاملة (احفظها كما هي!)</h2>
+                <p>مهيكلة بـ (مقدمة، عرض، خاتمة) وتضمن لك 6/6 في الشهادة.</p>
+
+                <div class="en-text">
+                    <h3 style="color: var(--primary-blue); border-bottom: 1px solid #cbd5e1; padding-bottom: 10px;">1. Universal Landmarks (Big Ben)</h3>
+                    <strong>Big Ben</strong> is a famous historical landmark. It is a clock tower known for its accuracy. It is located in London, England. <br><br>
+                    It was designed by Edmund Beckett Denison. It chimed for the first time on 11th July 1859. This amazing clock tower weighs 13.7 tons and stands 96 metres tall.<br><br>
+                    In conclusion, Big Ben is a spectacular landmark. Millions of tourists visit it every year.
+                </div>
+
+                <div class="en-text">
+                    <h3 style="color: var(--primary-blue); border-bottom: 1px solid #cbd5e1; padding-bottom: 10px;">2. Islamic Landmarks (Alhambra Palace)</h3>
+                    <strong>Alhambra</strong> is an Islamic historical landmark located in Granada, Spain. "Alhambra" is an Arabic word which means "red" because of its reddish walls.<br><br>
+                    It was built in the 9th century as a military fortress. It contains a lot of beautiful gardens, fountains, and towers. It was inscribed as a World Heritage Site by UNESCO in 1984.<br><br>
+                    In short, it is a very beautiful place to visit.
+                </div>
+
+                <div class="en-text">
+                    <h3 style="color: var(--primary-blue); border-bottom: 1px solid #cbd5e1; padding-bottom: 10px;">3. Outstanding Figures (Emir Abdelkader)</h3>
+                    <strong>Emir Abdelkader</strong> is an outstanding figure in the Algerian history. He is a national hero.<br><br>
+                    He was born in 1808 in Mascara. He was a great leader, a brave fighter, and a smart politician. He fought against the French occupation for many years. He died in 1883 in Damascus, Syria.<br><br>
+                    To sum up, Emir Abdelkader is a symbol of courage and peace. All Algerians are proud of him.
+                </div>
+
+                <div class="en-text">
+                    <h3 style="color: var(--primary-blue); border-bottom: 1px solid #cbd5e1; padding-bottom: 10px;">4. Childhood Memories (ذكريات الطفولة)</h3>
+                    Childhood is the most beautiful period in life. I still have great <strong>memories</strong> of my primary school.<br><br>
+                    My favourite teacher was Mr. Ahmed. He was very kind, friendly, and caring. He always encouraged me to read books. I was a hard-working pupil, and my dream job was to become a successful doctor to help sick people.<br><br>
+                    These memories will stay in my mind forever.
+                </div>
+
+                <div class="en-text">
+                    <h3 style="color: var(--primary-blue); border-bottom: 1px solid #cbd5e1; padding-bottom: 10px;">5. Solidarity (التضامن)</h3>
+                    <strong>Solidarity</strong> is a very important human value in our society.<br><br>
+                    First, it means helping poor people, the sick, and orphans. Second, it creates love and peace between citizens. Third, our Islamic religion encourages us to support each other. For example, the Algerian Red Crescent helps people during Ramadan and natural disasters.<br><br>
+                    In short, solidarity makes our society stronger and happier.
+                </div>
+
+                <div class="en-text">
+                    <h3 style="color: var(--primary-blue); border-bottom: 1px solid #cbd5e1; padding-bottom: 10px;">6. Being a Good Citizen (المواطن الصالح)</h3>
+                    Every society needs <strong>good citizens</strong> to live in peace. But how to become a good citizen?<br><br>
+                    First, a good citizen must respect other people and their traditions. Second, he should obey the rules and the laws of his country. Third, he must protect the environment, keep his city clean, and show solidarity with the poor.<br><br>
+                    Finally, a good citizen loves his nation and works hard to make it better.
+                </div>
+
+                <div class="en-text">
+                    <h3 style="color: var(--primary-blue); border-bottom: 1px solid #cbd5e1; padding-bottom: 10px;">7. Technology (BEM 2018 - إيجابيات وسلبيات)</h3>
+                    Nowadays, people cannot live without <strong>technology</strong> like smartphones and computers.<br><br>
+                    First, technology is very helpful. It makes communication easier and faster. Second, it helps doctors to save many lives. However, it has some disadvantages. It makes people lazy and addicted to their screens. Also, it causes health problems like eye pain.<br><br>
+                    In conclusion, technology is a double-edged sword. We must use it wisely.
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // نظام التبديل بين الأقسام
+    function switchTab(tabId) {
+        // إخفاء كل الأقسام
+        document.querySelectorAll('.tab-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        
+        // إزالة التفعيل من كل الأزرار
+        document.querySelectorAll('.nav-card').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        // تفعيل القسم والزر المطلوب
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    // العداد التنازلي التفاعلي
+    const examDate = new Date("May 19, 2026 08:00:00").getTime();
+    
+    setInterval(() => {
+        const now = new Date().getTime();
+        const distance = examDate - now;
+
+        if (distance < 0) {
+            document.getElementById("timer").innerHTML = "🎉 حان وقت التألق! بالتوفيق يا أبطال نوفل!";
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("timer").innerHTML = 
+            `⏳ باقي لشهادة البيم: ${days} يوم | ${hours} ساعة | ${minutes} دقيقة | ${seconds} ثانية 🚀`;
+    }, 1000);
+</script>
+
+</body>
+</html>
